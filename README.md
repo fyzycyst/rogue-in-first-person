@@ -6,28 +6,31 @@ stand in, with each monster built from its own letter.
 
 ## Running it on a Mac (Apple Silicon, macOS 11 or later)
 
-1. Unzip `Rogue in First Person 1.1 (Mac).zip` and put the app wherever you like.
-2. Double-click it. macOS will refuse, because the app is not signed with a paid Apple developer
-   certificate. Click **Done** (not Move to Trash).
-3. Open **System Settings > Privacy & Security**, scroll down to the line about "Rogue in First Person",
-   and click **Open Anyway**. You do this once.
-
-The same thing from Terminal, in one line (this only removes the "came from the internet" mark):
-
-    xattr -dr com.apple.quarantine "$HOME/Downloads/Rogue in First Person.app"
+1. Download `Rogue in First Person 1.1 (Mac).zip` from the
+   [Releases page](https://github.com/fyzycyst/rogue-in-first-person/releases), unzip it, and put the app
+   wherever you like.
+2. Double-click it. The app is signed and notarized by Apple, so at most macOS asks once whether you want to
+   open something downloaded from the internet.
 
 Nothing is installed. Saves, scores and settings live in
 `~/Library/Application Support/RogueFirstPerson`. To remove the game, delete the app and that folder.
+
+Only load saves you made yourself. The save reader is the original 1980s code and does not guard against a
+file made to do harm.
 
 ### Or build it on the Mac
 
 It needs only Apple's Command Line Tools (`xcode-select --install`), no other downloads:
 
-    cd rogue-fps
+    cd rogue-in-first-person
     make app
     open "build/Rogue in First Person.app"
 
 An app you build yourself is not stopped by Gatekeeper.
+
+To make a copy to give to others, sign it with your own Developer ID, then notarize it with Apple's `notarytool`:
+
+    make release SIGN_ID="Developer ID Application: Your Name (TEAMID)"
 
 ## Playing
 
@@ -57,16 +60,19 @@ way out, Esc and then Space.
 * Pack lists read properly in Standard with Rogue's "overwrite" inventory style.
 * The rules program is the same as in 1.0, so saves from 1.0 load.
 
-## What is done, and what is not (December 30, 2026)
+## What is done, and what is not (January 1, 2027)
 
 Done and checked on Linux: the unchanged rules (over 500,000 screens compared with the terminal game),
 both modes and their displays, saves, autosave, going back after a death, the top ten with its `*`, the
 keymap, the map, all 26 monsters, the items, the hand, blindness, floating, confusion and hallucination,
 winning and dying, and stepping back when the original level builder gets stuck.
 
-Confirmed on a Mac: on December 30, 2026 the app launched and played on the owner's Mac. Only that much is
-confirmed so far; full screen, speed and each sound have not been reported on one by one. `make app`
-(building on the Mac itself) is untested. The app was compiled for Apple Silicon on Linux.
+Confirmed on an Apple Silicon Mac on January 1, 2027: `make app` builds the game with no changes to the source,
+and the game opens, has sound and loads a save. The signed app works too, and Apple has notarized it. Full
+screen, speed and each sound have not been reported on one by one, and older versions of macOS have not been tried.
+
+`tests/screens.py` can report a few wrong screens on a Mac, mostly the pause menu. It presses Esc before the new
+game has answered; given a slightly longer wait, the pause menu opened every time.
 
 Different from the design brief:
 
