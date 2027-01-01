@@ -6,7 +6,7 @@ stand in, with each monster built from its own letter.
 
 ## Running it on a Mac (Apple Silicon, macOS 11 or later)
 
-1. Download `Rogue in First Person 1.1 (Mac).zip` from the
+1. Download `Rogue-in-First-Person-1.1-Mac.zip` from the
    [Releases page](https://github.com/fyzycyst/rogue-in-first-person/releases), unzip it, and put the app
    wherever you like.
 2. Double-click it. The app is signed and notarized by Apple, so at most macOS asks once whether you want to
@@ -104,3 +104,8 @@ is built only from that screen, so it cannot show anything a terminal player wou
 * VT323 by Peter Hull (SIL Open Font License); Glass TTY VT220 by Viacheslav Slavinsky (public domain).
 
 All the notices are in `licenses/` and inside the app.
+
+## License
+
+Everything written for this project (the front end, the stand-in terminal, the tools and the tests) is under the
+MIT license, in `LICENSE`. Rogue, raylib and the fonts keep their own licenses, listed above.
