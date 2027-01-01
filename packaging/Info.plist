@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key><string>en</string>
 	<key>CFBundleExecutable</key><string>rogue3d</string>
 	<key>CFBundleIconFile</key><string>rogue</string>
-	<key>CFBundleIdentifier</key><string>local.rogue-in-first-person</string>
+	<key>CFBundleIdentifier</key><string>us.ftlenterprises.rogue-in-first-person</string>
 	<key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
 	<key>CFBundleName</key><string>Rogue in First Person</string>
 	<key>CFBundleDisplayName</key><string>Rogue in First Person</string>

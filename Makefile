@@ -38,7 +38,7 @@ $(B)/assets: assets/fonts $(wildcard assets/models.bin)
 
 clean:
 	rm -rf $(B)
-.PHONY: all clean app
+.PHONY: all clean app release
 
 # macOS: a double-clickable app, built with nothing but Apple's Command Line Tools.
 APP = $(B)/Rogue in First Person.app
@@ -47,3 +47,12 @@ app: $(B)/rogue3d $(B)/rogue-core
 	codesign --force -s - "$(APP)/Contents/MacOS/rogue-core"
 	codesign --force -s - "$(APP)"
 	@echo "Built: $(APP)"
+
+# A copy to give to others: signed with a Developer ID and the hardened runtime, ready to notarize.
+# The signing name is passed in and never committed:   make release SIGN_ID="Developer ID Application: ..."
+release:
+	@test -n "$(SIGN_ID)" || { echo 'usage: make release SIGN_ID="Developer ID Application: ..."' >&2; exit 2; }
+	$(MAKE) app
+	codesign --force --options runtime --timestamp -s "$(SIGN_ID)" "$(APP)/Contents/MacOS/rogue-core"
+	codesign --force --options runtime --timestamp -s "$(SIGN_ID)" "$(APP)"
+	codesign --verify --deep --strict --verbose=2 "$(APP)"
