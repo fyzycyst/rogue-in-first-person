@@ -1,0 +1,2 @@
+# The original Rogue 5.4.5 source: keep every byte as it is, no line-ending conversion.
+core/rogue54/** -text

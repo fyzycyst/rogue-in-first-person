@@ -1,0 +1,17 @@
+# The rules core: unmodified Rogue 5.4.5 behind the stand-in terminal.
+CC ?= cc
+B ?= build
+COREFLAGS = -std=gnu99 -O2 -g -fwrapv -fno-strict-aliasing -ftrivial-auto-var-init=zero -w $(ARCH) $(EXTRA) \
+  -DHAVE_CONFIG_H '-Dtime(x)=vt_time(x)' -Dgetpid=vt_getpid -Icore/term -Icore/rogue54 -Icore
+ROGUE = $(patsubst core/rogue54/%.c,$(B)/core/%.o,$(wildcard core/rogue54/*.c))
+$(B)/rogue-core: $(ROGUE) $(B)/core/vcurses.o $(B)/core/observer.o
+	$(CC) $(ARCH) -o $@ $^
+$(B)/core/main.o: COREFLAGS += -Dmain=rogue_main
+$(B)/core/%.o: core/rogue54/%.c core/term/curses.h core/term/config.h | $(B)/core
+	$(CC) $(COREFLAGS) -c $< -o $@
+$(B)/core/vcurses.o: core/term/vcurses.c core/term/curses.h | $(B)/core
+	$(CC) $(COREFLAGS) -c $< -o $@
+$(B)/core/observer.o: core/observer.c core/proto.h core/term/curses.h | $(B)/core
+	$(CC) $(COREFLAGS) -c $< -o $@
+$(B)/core:
+	mkdir -p $@
